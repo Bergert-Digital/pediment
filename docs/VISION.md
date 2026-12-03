@@ -4,8 +4,8 @@
 
 Pediment is the shared WordPress site engine. Pages are built from core blocks
 and named block styles (the design layer). The plugin supplies the styles, 7
-blocks core lacks (forms, mega menu, slider, social links, icon, blog index),
-templates, patterns, default design tokens, assets, seeding, and an MCP server
+blocks core lacks (form, mega menu, slider, social links, icon, blog index,
+legal links), templates, patterns, default design tokens, assets, seeding, and an MCP server
 through which AI agents build pages on the live site.
 Every client site pairs it with a standalone client theme that owns that site's
 brand and customizations.
@@ -13,7 +13,7 @@ brand and customizations.
 | Piece | Repo | Role |
 | --- | --- | --- |
 | **Pediment plugin** | `pediment` (this repo) | Shared runtime and presentation. Releases as `pediment-plugin.zip`. |
-| **Client theme** | Client repository | Standalone theme with client tokens, content, and `client/*` extensions. |
+| **Client theme** | Client repository | Standalone theme with client tokens, content, styles, and optional own blocks. |
 
 The plugin is durable and shared; client-specific work remains downstream. The
 plugin must never require a client theme to patch its source.
