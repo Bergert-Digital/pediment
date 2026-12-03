@@ -348,6 +348,17 @@ On a converted page, and in a rebuild that follows the table:
 
 ## Client blocks
 
-Standalone client themes may register `client/*` blocks for client-owned
-behavior. They must follow the same rendering, sanitization, token, and test
-contract, but must not modify Pediment's `plugin/` files.
+Standalone client themes may register their own blocks, named
+`<theme-slug>/…`, for client-owned behavior. They must follow the same
+rendering, sanitization, token, and test contract, but must not modify
+Pediment's `plugin/` files.
+
+`/pediment:start` sets a theme up for its own blocks only when asked
+(`scaffold.mjs --with-blocks`): it keeps `functions.php` and the example block
+in `src/blocks/`, and adds the `build` and `start` scripts and
+`@wordpress/scripts` to `package.json`. Without that flag the theme has none
+of them and no build step. To add blocks to such a theme later, copy
+`functions.php` from `client-template/` and add the same two scripts and the
+dev dependency (see `client-kit/scripts/scaffold.mjs`). The release workflow
+(`client-release.yml`) runs `npm run build` whenever `src/blocks/` exists, so a
+theme with blocks and no `build` script fails its release.

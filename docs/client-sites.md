@@ -80,7 +80,10 @@ It reports the local URL (`http://localhost:8888`) and the wp-admin URL when don
   style.css               Theme header — Version:, Text Domain:
   theme.json              Brand tokens, derived from the accent colour
   templates/index.html
-  patterns/*.php          Content, one pattern per page
+  patterns/*.php          Content, one pattern per page you chose, plus
+                          the two legal pages
+  styles/blocks/*.json    The theme's named styles; starts with a `panel`
+                          example that overrides the plugin's `panel`
   seed/manifest.php       Structure: pages, nav, media, languages
   seed/media/             Logo and other seeded media files
   docs/brief.md           What the business does, for whom, in what tone —
@@ -97,13 +100,20 @@ It reports the local URL (`http://localhost:8888`) and the wp-admin URL when don
   .gitignore
   .github/workflows/ci.yml, release.yml   Call this monorepo's reusable workflows
   package.json
+
+  With --with-blocks only (the bespoke-blocks question of /pediment:start):
+  functions.php           Registers the theme's own blocks from build/blocks/
+  src/blocks/             The theme's own blocks; starts with an example block
+                          (package.json then has `build`, `start` and
+                          @wordpress/scripts)
 ```
 
 An agent working inside a scaffolded repo should read that repo's own `AGENTS.md` first — this
 doc is the durable explanation of the system as a whole, that file is the day-to-day rulebook for
 the one site it ships in.
 
-What it explicitly does **not** contain: no Composer, no PHPCS, no Playwright, no build step. The
+What it explicitly does **not** contain: no Composer, no PHPCS, no Playwright, and no build step
+unless the theme has its own blocks (see [blocks.md](blocks.md#client-blocks)). The
 design system, blocks, templates, and seeding engine all ship inside the Pediment **plugin** —
 this repo holds only what's specific to the client. There is also **no theme auto-updater**; see
 "Deploying," below.
@@ -226,7 +236,10 @@ tracks outside those entries is missing from the zip. From there:
 **The client theme has no auto-updater.** Unlike the Pediment plugin, which updates itself
 through wp-admin, a new theme release only reaches production when someone uploads the zip by
 hand. This is a deliberate step-5 decision, not an oversight — revisit only if it turns out to
-hurt in practice.
+hurt in practice. The reason: `/pediment:start` creates the client repo as private, and an updater
+that reads a private repo's releases needs an access token inside the theme. A theme in a public
+repo can add its own updater: point Plugin Update Checker at the repo's releases, as
+pediment-website's `inc/ThemeUpdater.php` does.
 
 ## Launching
 
